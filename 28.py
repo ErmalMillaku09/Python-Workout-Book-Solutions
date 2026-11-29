@@ -1,4 +1,5 @@
 import random
+import operator
 def join_numbers(x):
     return ','.join([str(z) for z in range(x)])
 
@@ -55,3 +56,5 @@ def reverse_word_order(filepath, filepath2):
 
 
 reverse_word_order('./etc/sample.txt', './etc/sample2.txt')
+
+print(operator.mul('a',2))
