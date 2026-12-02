@@ -157,4 +157,3 @@ l6 = [(letter, number) for letter in data for number in data[letter] if not numb
 l7 = [num*10 for  num_lists in data.values() for num in num_lists]
 l8 = {letter:sum(ll) for letter, ll in data.items()}
 
-print(l8)

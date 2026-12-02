@@ -159,4 +159,4 @@ def sort_numbers(num_list):
     return sorted(num_list, key = lambda list_item : (sum(list_item)) )
 
 
-print(sort_numbers(numbers))
+# print(sort_numbers(numbers))

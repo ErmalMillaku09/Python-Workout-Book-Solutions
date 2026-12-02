@@ -1,0 +1,29 @@
+[application]
+name = DataProcessor
+version = 2.4.1
+debug = false
+environment = production
+
+[database]
+host = 127.0.0.1
+port = 5432
+database = analytics
+username = admin
+password = example_password
+connection_timeout = 30
+
+[logging]
+level = INFO
+log_file = logs/application.log
+max_file_size = 10485760
+backup_count = 5
+
+[storage]
+upload_directory = ./uploads
+max_upload_size = 52428800
+allowed_extensions = jpg,png,pdf,csv,txt
+
+[security]
+max_login_attempts = 5
+session_timeout = 1800
+require_https = true
