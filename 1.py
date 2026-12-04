@@ -31,5 +31,11 @@ last = 'Mill'
 
 # print(f' {last:#<6}')
 
-guessing_game()
+# guessing_game()
 
+nums = [4,3,2,7,8,2,3,1]
+
+for i in range(len(nums)):
+    nums[abs(nums[i])-1] = -nums[abs(nums[i])-1]
+
+print(nums)
