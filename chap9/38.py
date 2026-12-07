@@ -1,0 +1,105 @@
+class Scoop():
+
+    def __init__(self, flavor):
+        self.flavor = flavor
+
+    def __repr__(self) -> str:
+        return f"Scoop of {self.flavor}"
+
+    def fall(self):
+        print(f"{self.flavor} fell down")
+
+
+
+def create_scoops():
+    scoops = []
+    while True:
+        flavor = input("Enter a Flavour:")
+        if flavor == '':
+            break
+        scoops.append(Scoop(flavor))
+
+    return scoops
+
+
+
+class Beverage:
+    def __init__(self, name, temperature = 75):
+        self.name = name
+        self.temperature = temperature
+
+
+ll =  [Beverage(desc[0],temperature) if(temperature := desc[1])!="" else Beverage(desc[0])
+        for desc in (("Heineken", 32), ("Tuborg", ""), ("Corona", 27))
+        ]
+
+class LogFile:
+    def __init__(self, filename):
+        self.file = open(filename, 'a')
+
+################### Exercise 38
+
+class Bowl():
+    def __init__(self):
+        self.scoops = []
+    def add_scoops(self, *new_scoops):
+        for i in new_scoops:
+            self.scoops.append(i)
+    def __repr__(self) -> str:
+        return '\n'.join(s.flavor for s in self.scoops)
+s1 = Scoop('choco')
+s2 = Scoop('vanilla')
+s3 = Scoop('coco')
+
+b = Bowl()
+b.add_scoops(s1,s2)
+b.add_scoops(s3)
+
+class Book():
+    def __init__(self, title, author, price, width):
+        self.title = title
+        self.author = author
+        self.price = price
+        self.width = width
+    def __repr__(self) -> str:
+        return f"{self.title}, {self.author},  {self.price}"
+
+class Shelf():
+    def __init__(self, shelf_width):
+        self.books = []
+        self.shelf_width = shelf_width
+
+    def add_books(self, bookl):
+        bookl = list(bookl)
+        if(sum(book.width for book in bookl))>self.shelf_width:
+            raise ValueError("Books exceed shelf width")
+        self.books.extend(bookl)
+
+
+
+    def total_price(self):
+        return sum(book.price for  book in self.books)
+
+    def has_book(self, title):
+        return any(book.title == title for book in self.books)
+
+    def __repr__(self):
+        return '\n'.join(f"{book.title}, {book.author},  {book.price}" for book in self.books)
+
+data =[    ('George Orwell', '1984', 15.99, 20),
+    ('J.R.R. Tolkien', 'The Hobbit', 12.50, 45),
+    ('Frank Herbert', 'Dune', 18.99, 60),
+    ('Stephen King', 'The Shining', 14.75, 50),
+    ('J.K. Rowling', 'Harry Potter', 22.00, 125),
+    ('Agatha Christie', 'Murder on the Orient Express', 11.99, 50),
+    ('Ernest Hemingway', 'The Old Man and the Sea', 9.99, 60),
+    ('Jane Austen', 'Pride and Prejudice', 10.50, 90)]
+
+
+
+
+shelf  = Shelf(900)
+
+shelf.add_books(Book(title, author, price, width) for author, title, price, width in data)
+
+print(shelf.has_book('1984'))
