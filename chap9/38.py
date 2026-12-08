@@ -1,3 +1,5 @@
+import gc
+
 class Scoop():
 
     def __init__(self, flavor):
@@ -40,11 +42,13 @@ class LogFile:
 ################### Exercise 38
 
 class Bowl():
+    max_scoops = 3
     def __init__(self):
         self.scoops = []
     def add_scoops(self, *new_scoops):
         for i in new_scoops:
-            self.scoops.append(i)
+            if len(self.scoops) < Bowl.max_scoops:
+                self.scoops.append(i)
     def __repr__(self) -> str:
         return '\n'.join(s.flavor for s in self.scoops)
 s1 = Scoop('choco')
@@ -97,9 +101,66 @@ data =[    ('George Orwell', '1984', 15.99, 20),
 
 
 
+# shelf  = Shelf(900)
+#
+# shelf.add_books(Book(title, author, price, width) for author, title, price, width in data)
+#
+# print(shelf.has_book('1984'))
 
-shelf  = Shelf(900)
+class Person():
+    population = 0
+    def __init__(self, name):
+        self.name = name
+        Person.population +=1
+    def __del__(self):
+        if Person.population>0:
+            Person.population -= 1
 
-shelf.add_books(Book(title, author, price, width) for author, title, price, width in data)
+#
+# p1 = Person('p1')
+# p2 = Person('p2')
+# p3 = Person('p3')
+# p4 = Person('p4')
+# p5 = Person('p5')
+#
+#
+# del(p1)
+# print(p5.population)
+# del(p2)
+# print(Person.population)
+# del(p3)
+# print(p4.population)
 
-print(shelf.has_book('1984'))
+class Transaction():
+    balance = 10000
+    def __init__(self,type, amount):
+        if type == 'D':
+            Transaction.balance += amount
+        else:
+            Transaction.balance -= amount
+
+
+t1 = Transaction('D', 1000)
+t2 = Transaction('D', 1000)
+t3 = Transaction('W', 500)
+
+# print(t1.balance)
+# print(t2.balance)
+# print(t3.balance)
+# print(Transaction.balance)
+
+class Person():
+    def __init__(self, name):
+        self.name = name
+    def greet(self):
+        return f'Hello, {self.name}'
+
+class Employee(Person):
+    def __init__(self, name, id_number):
+
+        self.name = name
+        self.id_number = id_number
+
+
+e = Employee('x',1)
+print(e.greet())
