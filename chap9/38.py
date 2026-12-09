@@ -47,17 +47,32 @@ class Bowl():
         self.scoops = []
     def add_scoops(self, *new_scoops):
         for i in new_scoops:
-            if len(self.scoops) < Bowl.max_scoops:
+            if len(self.scoops) < self.max_scoops:
                 self.scoops.append(i)
     def __repr__(self) -> str:
         return '\n'.join(s.flavor for s in self.scoops)
+
+class BigBowl(Bowl):
+    def __init__(self):
+        self.max_scoops = 5
+        super().__init__()
+
+
+
 s1 = Scoop('choco')
 s2 = Scoop('vanilla')
 s3 = Scoop('coco')
+s4 = Scoop('coco')
+s5 = Scoop('coco')
+
 
 b = Bowl()
-b.add_scoops(s1,s2)
+b2 = BigBowl()
+b.add_scoops(s1,s2, s4,s5)
 b.add_scoops(s3)
+b2.add_scoops(s1,s2, s4,s5)
+b2.add_scoops(s3)
+
 
 class Book():
     def __init__(self, title, author, price, width):
@@ -162,5 +177,36 @@ class Employee(Person):
         self.id_number = id_number
 
 
-e = Employee('x',1)
-print(e.greet())
+class Envelope():
+    def __init__(self, weight:float, sent : bool = False) -> None:
+        self.weight = weight
+        self.sent = sent
+        self.postage = 0
+        self.postage_coefficient = 10
+    def send(self):
+        self.add_postage()
+        self.sent = True
+
+    def add_postage(self):
+         self.postage += self.postage_needed()
+
+    def postage_needed(self):
+        return self.weight*self.postage_coefficient
+
+
+class BigEnvelope(Envelope):
+    def __init__(self, weight, sent = False):
+        super().__init__(weight, sent)
+        self.postage_coefficient = 15
+
+e2 = Envelope(4.5)
+e1 = Envelope(3.5)
+e2.send()
+
+print(f"{e2.postage} {e2.sent}")
+
+e3 = BigEnvelope(100)
+e4 = BigEnvelope(200)
+
+e3.send()
+print(f"{e3.postage} {e3.sent}")
