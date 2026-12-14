@@ -203,10 +203,58 @@ e2 = Envelope(4.5)
 e1 = Envelope(3.5)
 e2.send()
 
-print(f"{e2.postage} {e2.sent}")
+
 
 e3 = BigEnvelope(100)
 e4 = BigEnvelope(200)
 
 e3.send()
-print(f"{e3.postage} {e3.sent}")
+
+class Phone():
+    out1 = 'Dialing...'
+    out2 = f"Dialing"
+    def __init__(self, phone_num):
+        self.phone_num = phone_num
+
+    def dial(self, num_to_call):
+        return [self.out1, f"{self.out2} {num_to_call}"]
+
+    def __repr__(self) -> str:
+        return f"{self.out1}\n{self.out2}"
+
+
+
+class SmartPhone(Phone):
+    def __init__(self, phone_num):
+        super().__init__(phone_num)
+    def run_app(self, num_to_call):
+        self.dial(num_to_call)
+
+class Iphone(Phone):
+    def __init__(self, phone_num):
+        super().__init__(phone_num)
+    def run_app(self, num_to_call):
+        print("opening phone")
+        self.dial(num_to_call)
+    def dial(self, num_to_call):
+       rt = super().dial(num_to_call)
+       print(f"{rt[0].lower()}\n{rt[1].lower()}")
+
+
+class Bread():
+    inf = {'kcal':50, 'carbs':10, 'fat':2, 'sodium':0.3}
+    def get_nutrition(self, slices):
+        return {key : value*slices for key, value in self.inf.items()}
+
+
+class WholeWheat(Bread):
+    inf = {'kcal':45, 'carbs':8, 'fat':2, 'sodium':0.1}
+
+class RyeBread(Bread):
+    inf = {'kcal': 40, 'carbs': 8, 'fat': 1, 'sodium': 0.2}
+
+
+
+
+b2 = WholeWheat()
+print(b2.get_nutrition(5))
