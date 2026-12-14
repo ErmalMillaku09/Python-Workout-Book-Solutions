@@ -18,90 +18,57 @@ def exclusiveTime2(n: int, logs: list[str]):
 
         if status == 'start':
             if stack:
-                stack[-1][1] += time - prev_time
                 timer[stack[-1][0]] = stack[-1][1]
             stack.append([f_id, time])
 
         if status == 'end':
-            timer[f_id] += time - prev_time + 1
+            stack.pop()
             if stack:
-                stack[-1][1] = time
-        prev_time = time
+                timer[stack[-1][0]] += time - prev_time + 1
 
+        prev_time = time + 1
+    return timer
 
 n = 2
 logs = ["0:start:0","1:start:2","1:end:5","0:end:6"]
 
-
-exclusiveTime2(n,logs)
-
-
-
+# prev timer = 2
+# timer = {0:2, 1:4}
+# stack = [x[0,2], x[1,2]]
 
 
 
 
+# keep stack storing only fuction IDs
+# dictionary will keep time elapsed times
 
 
-
-
-
-
-def exclusiveTime2(n: int, logs: list[str]):
+def exclusiveTime3(n,logs):
     stack = []
     timer = {}
-    prev_time = None
-    for i in range(len(logs)):
-        new_inp = logs[i].split(':')
-        f_id = new_inp[0] = int(new_inp[0])
-        time = new_inp[2] = int(new_inp[2])
-        status = new_inp[1]
+    prevTime = None
 
+    for i in range(len(logs)):
+        new_input = logs[i].split(':')
+        fid = int(new_input[0])
+        status = new_input[1]
+        time = int(new_input[2])
+
+        if fid not in timer:
+            timer[fid] = 0
 
         if status == 'start':
-            stack[-1][1] += time - prev_time
-            stack.append([f_id,time])
 
-
-
-
+            if stack:
+                timer[stack[-1]] += time - prevTime
+            stack.append(fid)
+            prevTime = time
 
         if status == 'end':
-            timer[f_id] += time - prev_time
-            if stack:
-                stack[-1][1] = time - 1
-        prev_time = time
+            timer[fid] += time - prevTime + 1
+            stack.pop()
+            prevTime = time + 1
 
+    return timer
 
-
-
-
-
-
-
-
-n = 2
-logs = ["0:start:0","1:start:2","1:end:5","0:end:6"]
-
-
-exclusiveTime2(n,logs)
-
-
-
-
-
-
-
-
-
-# new_inp[0] = int(new_inp[0])
-# new_inp[2] = int(new_inp[2])
-# call_stack.append(new_inp)
-#
-# if new_inp[0] not in timer:
-#     timer[new_inp[0]] = new_inp[2]
-#
-# if new_inp[1] == 'end':
-#     timer[new_inp[0]] += new_inp[1]
-# current_time = new_inp[2]
-# print(timer)
+print(exclusiveTime3(n, logs))
